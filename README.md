@@ -134,6 +134,14 @@ Google Calendar-key juist referrer-restricted is. Breekt de scrape, dan blijft d
 vorige data staan, kleurt de workflow rood en draait de site gewoon door. Een
 foto van de site halen doe je in het Google Photos-album zelf.
 
+De share-pagina zelf bevat hoogstens de eerste 300 items van een album; de rest
+haalt de scrape pagina per pagina op via het interne endpoint dat Google Photos
+bij het scrollen gebruikt. Als vangnet vergelijkt hij het resultaat met het
+aantal dat Google zelf voor het album opgeeft (`total` in `media.json`): is er
+een tekort dat nieuw is of groeit, dan schrijft hij de data wel weg, maar met
+een waarschuwing en een rode workflow. Een vast tekort — Google telt soms items
+mee die het publiek niet uitlevert, zoals bij De Panne 2014 — blijft stil.
+
 **Intraclub-API** — `https://intra.bclandegem.be/api` (Laravel), instelbaar via
 `PUBLIC_INTRA_API` (zie `.env.example`). Deze bron wordt op **twee momenten**
 aangesproken, en dat onderscheid is de kern van de intraclub-pagina's:

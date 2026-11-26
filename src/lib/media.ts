@@ -10,6 +10,8 @@ export interface Photo {
 export interface AlbumPhotos {
   cover: string;
   titleGp?: string;
+  /** Aantal items volgens Google zelf; de sync gebruikt het om afkappen op te merken. */
+  total?: number;
   photos: Photo[];
 }
 
