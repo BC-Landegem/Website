@@ -24,6 +24,13 @@ export interface MediaAlbum {
 }
 
 export const albums: MediaAlbum[] = [
+    {
+    slug: 'pk-pbo-2026',
+    title: 'PK PBO 2026',
+    date: '2026-11',
+    category: 'club',
+    share: 'https://photos.app.goo.gl/k7K2KPnG4WRu2HGq9',
+  },
   {
     slug: 'weekend-2026',
     title: 'Weekend 2026',
